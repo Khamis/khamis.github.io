@@ -211,3 +211,4 @@ body.nf{background:var(--bg);color:#fff;display:grid;place-items:center;min-heig
 .en-line{font-family:'Montserrat',sans-serif;color:#bbb}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:560px){.sec{padding:56px 0}.hero{padding:64px 0 56px;min-height:70vh}.btn{padding:12px 20px}}
+.hrs-note{display:block;margin-top:4px;opacity:.85;font-size:.85em}
