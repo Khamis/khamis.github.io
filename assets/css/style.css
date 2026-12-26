@@ -998,3 +998,140 @@ body.ar .meta span{letter-spacing:0;text-transform:none;font-size:.8rem}
 .cform h2{margin:0;color:#FAF9F6}
 .cform label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:rgba(244,241,234,.9)}
 .cform input,.cform textarea,.cform select{
+  font:inherit;
+  padding:12px 15px;
+  border:1.5px solid rgba(27,28,31,.14);
+  border-radius:11px;
+  background:#FAF9F6;
+  color:var(--ink);
+  width:100%;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.cform input:focus,.cform textarea:focus,.cform select:focus{
+  border-color:var(--acc);
+  background:#fff;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(179,147,98,.22);
+}
+.cform .note{font-size:.87rem;color:var(--ink-3);margin:0}
+.cform .note a{text-decoration:underline;color:var(--acc-d)}
+
+/* Footer */
+.site-footer{
+  background:#131417;
+  color:#CECCC6;
+  padding-top:68px;
+  font-size:.94rem;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.fgrid{display:grid;gap:36px;grid-template-columns:1fr}
+@media(min-width:700px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.fgrid{grid-template-columns:1.35fr .7fr 1.15fr 1.4fr}}
+.site-footer h4{color:#FAF9F6;font-size:.98rem;margin-bottom:1em;letter-spacing:.02em}
+body.ar .site-footer h4{letter-spacing:0}
+.site-footer .tag{color:var(--acc-hi);font-weight:700;margin:14px 0 6px;font-size:.95rem}
+.muted{color:#94969E;font-size:.9rem}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.flist.contact li{display:flex;gap:10px;align-items:flex-start}
+.flist.contact .ic{margin-top:4px;color:var(--acc-hi);width:18px;height:18px}
+.flist a{transition:color .2s var(--ease)}
+.flist a:hover{color:var(--acc-hi)}
+.copy{
+  margin-top:48px;
+  padding-block:20px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.84rem;
+  color:#858890;
+  direction:ltr;
+  text-align:center;
+}
+
+/* 404 */
+body.nf{background:var(--bg);color:#FAF9F6;display:grid;place-items:center;min-height:100vh;text-align:center}
+.nf-box{padding:36px}.nf-box img{margin:0 auto 24px}.nf-box h1{font-size:5.5rem;font-family:var(--font-num);color:var(--acc-hi);margin:0}
+.nf-box .btns{justify-content:center}
+.en-line{font-family:var(--font-en);color:#b8b6b0}
+
+/* Video Reels (Home) — Frosted Dark Glass Cards with 01–03 Numbering */
+.videos .sh p{color:rgba(236,233,226,.76)}
+.vgrid{display:grid;gap:24px;grid-template-columns:1fr;justify-items:center;counter-reset:vid}
+@media(min-width:640px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.vgrid{grid-template-columns:repeat(3,1fr);gap:28px}}
+.vcard{
+  position:relative;
+  counter-increment:vid;
+  width:100%;
+  max-width:380px;
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:var(--r);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 18px 44px rgba(0,0,0,.32);
+  transition:transform .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease);
+}
+.vcard:hover{
+  transform:translateY(-5px);
+  border-color:rgba(201,172,124,.45);
+  box-shadow:0 24px 56px rgba(0,0,0,.44);
+}
+.vmedia{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#0F1012}
+.vbody{
+  position:relative;
+  padding:20px 20px 22px;
+  border-top:2px solid rgba(179,147,98,.55);
+}
+.vbody::before{
+  content:"0" counter(vid);
+  display:inline-block;
+  font-family:var(--font-num);
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--acc-hi);
+  margin-bottom:6px;
+  line-height:1;
+}
+.vbody h3{font-size:1.08rem;margin:0 0 .45em;color:#FAF9F6}
+.vbody p{margin:0;color:rgba(236,233,226,.78);font-size:.93rem;line-height:1.72}
+.vlink{
+  display:inline-flex;
+  align-items:center;
+  margin-top:14px;
+  color:var(--acc-hi);
+  font-weight:700;
+  font-size:.92rem;
+  padding-bottom:3px;
+  border-bottom:1.5px solid var(--acc);
+  transition:color .2s,border-color .2s;
+}
+.vlink:hover{color:#fff;border-color:#fff}
+.pvideo{display:flex;justify-content:center;margin:0 0 34px}
+.pvideo video{width:100%;max-width:min(400px,100%);height:auto;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:var(--r);box-shadow:var(--sh-lg);border:1px solid rgba(179,147,98,.25)}
+.pdesc p:last-child{margin-bottom:0}
+.hrs-note{display:block;margin-top:4px;opacity:.82;font-size:.85em}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+@media(max-width:600px){
+  .wrap{padding-inline:16px}
+  .sec{padding:44px 0}
+  .hero{padding:64px 0 54px}
+  .page-hero{padding:32px 0 28px}
+  .btn{padding:11px 18px;font-size:.9rem}
+  .srow>img{min-height:240px}
+  .srow>div{padding:28px 20px 32px}
+  .offer-txt{padding:22px 18px}
+  .pills{gap:8px;margin-top:24px}
+  .pills li{padding:7px 13px;font-size:.84rem}
+  .cform{padding:22px}
+  body.ar .eyebrow{font-size:.8rem}
+  .wa-float{width:46px;height:46px;border-radius:13px;bottom:14px;inset-inline-end:14px}
+  .wa-float .ic{width:23px;height:23px}
+  .vcard{max-width:100%}
+  video{max-width:100%}
+}
