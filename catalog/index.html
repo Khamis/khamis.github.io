@@ -84,7 +84,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Cairo'
 .book{
   position:relative;
   display:flex;align-items:center;justify-content:center;
-  transform-style:preserve-3d;
+  transform-style:preserve-3d;direction:ltr;
   border-radius:6px;
   box-shadow:0 24px 70px rgba(0,0,0,.68),0 0 0 1px rgba(240,180,41,.2);
   background:#141518;
@@ -114,7 +114,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Cairo'
 /* 3D Flipping Leaf Overlay */
 .flip-leaf{
   position:absolute;top:0;height:100%;z-index:20;
-  transform-style:preserve-3d;
+  transform-style:preserve-3d;direction:ltr;
   pointer-events:none;
   will-change:transform;
 }
