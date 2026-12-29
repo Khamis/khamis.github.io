@@ -1,11 +1,14 @@
 /* Supervision fee tracker */
-@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo.ttf') format('truetype');font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-600.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-800.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
 :root{--char:#28282A;--panel:#303033;--deep:#222224;--gold:#FBB138;--white:#fff;--muted:#D0CFCB;--line:rgba(255,255,255,.12);--goldline:rgba(251,177,56,.38);--red:#ff6b6b;--green:#7fd18b}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{background:var(--char);-webkit-text-size-adjust:100%}
-body{background:radial-gradient(ellipse at 50% 0%,rgba(251,177,56,.10),transparent 520px),var(--char);color:var(--white);font-family:'Cairo',sans-serif;font-size:16px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(251,177,56,.10),transparent 520px),var(--char);color:var(--white);font-family:'Cairo','Geeza Pro','SF Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;letter-spacing:normal;word-spacing:normal;font-size:16px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:normal;word-spacing:normal}
 button,a,label{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -159,7 +162,9 @@ footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--goldline);tex
  .paper .s-logo img{width:110px}
  .paper h1{margin:8px 0 6px}
  .paper h2{margin:8px 0 3px}
- .paper .s-foot{margin-top:8px}
+ .paper .s-foot{margin-top:6px;padding-top:4px}
+ .paper .s-sum{margin-top:8px}
+ .paper .s-meta{margin-bottom:6px}
  .paper .s-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .paper th,.paper tr.total td,.paper .s-sum tr.bal td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .paper tr,.paper h2{break-inside:avoid;page-break-inside:avoid}
@@ -196,3 +201,26 @@ table.bd tr.total td{border-bottom:0;border-top:1px solid var(--goldline);font-w
  .paper .ec-total{display:flex;justify-content:space-between;background:#f3f3f3;font-weight:800;border-bottom:0}
  .paper .s-co{font-size:10.5px}
 }
+
+/* Project value */
+.vblock{margin-top:10px;border:1px solid var(--goldline);border-radius:14px;padding:6px 12px 8px;background:rgba(0,0,0,.12)}
+.vrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow .k{font-size:14px;font-weight:600;color:var(--muted);min-width:0}
+.vrow .v{font-size:17px;font-weight:800;white-space:nowrap}
+.vrow .v small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.vrow.head .k{color:var(--gold);font-weight:800;font-size:15px}
+.vrow.head .v{color:var(--gold);font-size:19px}
+.vrow.neg .k,.vrow.neg .v,.vrow.neg .v small{color:#ff8a8a}
+.prog-meta{font-size:13px;color:var(--muted);margin-top:6px;font-weight:600}
+.prog{height:10px;background:var(--deep);border:1px solid var(--line);border-radius:100px;overflow:hidden;margin:4px 0 2px}
+.prog-fill{height:100%;width:0;background:var(--gold);border-radius:100px}
+.prog-fill.over{background:var(--red)}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;font-size:14px;font-weight:600;color:#ffd58a}
+.notice .btn{flex:0 0 auto}
+.paper .pbar{height:7px;background:#e6e6e6;border-radius:100px;overflow:hidden;margin-top:4px;max-width:220px}
+.paper .pfill{height:100%;background:var(--gold);border-radius:100px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper .pfill.over{background:#c0392b}
+.paper .psub{font-size:11.5px;color:#555;font-weight:600;text-align:left;direction:rtl}
+.paper .s-val tr.neg td{color:#a11;font-weight:800}
+.paper .pbar,.paper .pfill{-webkit-print-color-adjust:exact;print-color-adjust:exact}

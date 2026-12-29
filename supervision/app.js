@@ -68,7 +68,9 @@ function cleanProject(p){
  const name=typeof p.name==='string'?p.name.trim().slice(0,80):'';
  if(!name)return null;
  let bp=Number(p.feeBp); if(!Number.isInteger(bp)||bp<0||bp>10000)bp=1500;
- return {id:typeof p.id==='string'?p.id:uid(),name,client:typeof p.client==='string'?p.client.trim().slice(0,80):'',feeBp:bp,
+ const pv=Number(p.projectValue);
+ const projectValue=(Number.isSafeInteger(pv)&&pv>0)?pv:null;
+ return {id:typeof p.id==='string'?p.id:uid(),name,client:typeof p.client==='string'?p.client.trim().slice(0,80):'',feeBp:bp,projectValue,
   payments:(Array.isArray(p.payments)?p.payments:[]).map(e=>cleanEntry(e,false)).filter(Boolean),
   expenses:(Array.isArray(p.expenses)?p.expenses:[]).map(e=>cleanEntry(e,true)).filter(Boolean)};
 }
@@ -90,8 +92,17 @@ function totals(p){
  const expenses=p.expenses.reduce((s,e)=>s+e.amount,0);
  const fee=Math.round(expenses*p.feeBp/10000);
  const balance=received-expenses-fee;
- return {received,expenses,fee,balance};
+ const spent=expenses+fee;
+ const value=(Number.isSafeInteger(p.projectValue)&&p.projectValue>0)?p.projectValue:null;
+ const remainValue=value===null?null:value-spent;
+ const clientOwe=value===null?null:value-received;
+ const spentPct=value===null?null:spent/value*100;
+ return {received,expenses,fee,balance,spent,value,remainValue,clientOwe,spentPct};
 }
+function fmtPct1(x){return (Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'');}
+function remainValueLabel(t){return t.remainValue<0?'المتبقي من قيمة المشروع (تجاوز القيمة)':'المتبقي من قيمة المشروع';}
+function clientOweLabel(t){return t.clientOwe<0?'دفع العميل بالزيادة':'المتبقي على العميل';}
+function clientOweAmount(t){return t.clientOwe<0?-t.clientOwe:t.clientOwe;}
 function byDate(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}
 
 /* ---------- ui helpers ---------- */
@@ -201,6 +212,7 @@ function renderProject(){
  $('balance-box').classList.toggle('neg',neg);
  $('balance-label').textContent=neg?'رصيد العميل (سالب)':'رصيد العميل';
  $('neg-warn').hidden=!neg;
+ renderValue(t);
  $('n-pay').textContent=p.payments.length;$('n-exp').textContent=p.expenses.length;
  $('tab-pay').setAttribute('aria-selected',tab==='pay');$('tab-exp').setAttribute('aria-selected',tab==='exp');
  const list=(tab==='pay'?p.payments:p.expenses).slice().sort(byDate).reverse();
@@ -217,6 +229,26 @@ function renderProject(){
  $('elist-empty').hidden=list.length>0;
  $('elist-empty').textContent=tab==='pay'?'لا توجد دفعات بعد.':'لا توجد مصاريف بعد.';
  renderBreakdown(p);
+}
+function renderValue(t){
+ const missing=t.value===null;
+ $('value-missing').hidden=!missing;
+ $('value-details').hidden=missing;
+ if(missing)return;
+ $('s-value').textContent=fmt(t.value);
+ $('s-spent').textContent=fmt(t.spent);
+ $('s-spent-pct').textContent=fmtPct1(t.spentPct);
+ const over=t.remainValue<0;
+ const w=Math.max(0,Math.min(100,t.spentPct));
+ $('prog-fill').style.width=w+'%';
+ $('prog-fill').classList.toggle('over',over);
+ $('prog').setAttribute('aria-valuenow',String(Math.round(w)));
+ $('s-remain-value').textContent=fmt(t.remainValue);
+ $('remain-value-row').classList.toggle('neg',over);
+ $('remain-value-label').textContent=remainValueLabel(t);
+ $('s-client-owe').textContent=fmt(clientOweAmount(t));
+ $('client-owe-label').textContent=clientOweLabel(t);
+ $('client-owe-row').classList.toggle('excess',t.clientOwe<0);
 }
 function groupBy(list,key,order){
  const m=new Map();
@@ -245,22 +277,28 @@ $('back-list').addEventListener('click',showList);
 let editingProject=null;
 $('add-project').addEventListener('click',()=>{
  editingProject=null;$('dlg-project-title').textContent='مشروع جديد';
- $('f-pname').value='';$('f-client').value='';$('f-fee').value='15';showErr('project-err','');
+ $('f-pname').value='';$('f-client').value='';$('f-value').value='';$('f-fee').value='15';showErr('project-err','');
  openDlg('dlg-project');
 });
 $('edit-project').addEventListener('click',()=>{
  const p=project();if(!p)return;
  editingProject=p.id;$('dlg-project-title').textContent='تعديل المشروع';
- $('f-pname').value=p.name;$('f-client').value=p.client;$('f-fee').value=fmtPct(p.feeBp);showErr('project-err','');
+ $('f-pname').value=p.name;$('f-client').value=p.client;$('f-value').value=p.projectValue?fmt(p.projectValue):'';$('f-fee').value=fmtPct(p.feeBp);showErr('project-err','');
  openDlg('dlg-project');
+ if(!p.projectValue)setTimeout(()=>{try{$('f-value').focus();}catch(e){}},60);
 });
+$('fill-value').addEventListener('click',()=>$('edit-project').click());
 $('form-project').addEventListener('submit',e=>{
  e.preventDefault();
  const name=$('f-pname').value.trim(), client=$('f-client').value.trim(), bp=parsePercent($('f-fee').value);
+ const rawValue=$('f-value').value.trim();
  if(!name)return showErr('project-err','اكتب اسم المشروع.');
+ if(!rawValue)return showErr('project-err','اكتب قيمة المشروع (د.ك).');
+ const pval=parseAmount(rawValue);
+ if(pval===null)return showErr('project-err','اكتب قيمة مشروع صحيحة أكبر من صفر (حتى 3 أرقام عشرية).');
  if(bp===null)return showErr('project-err','اكتب نسبة صحيحة بين 0 و 100.');
- if(editingProject){const p=db.projects.find(x=>x.id===editingProject);if(p){p.name=name;p.client=client;p.feeBp=bp;}}
- else{const p={id:uid(),name,client,feeBp:bp,payments:[],expenses:[]};db.projects.push(p);currentId=p.id;}
+ if(editingProject){const p=db.projects.find(x=>x.id===editingProject);if(p){p.name=name;p.client=client;p.feeBp=bp;p.projectValue=pval;}}
+ else{const p={id:uid(),name,client,feeBp:bp,projectValue:pval,payments:[],expenses:[]};db.projects.push(p);currentId=p.id;}
  save();$('dlg-project').close();
  if(editingProject)renderProject();else{tab='pay';showProject(currentId);}
 });
@@ -359,7 +397,8 @@ function renderStatement(){
   '<div class="s-co">كونستركت للإنشاءات العامة<br>للمباني السكنية<br>تصميم • تنفيذ • إشراف</div></div>'+
   '<h1><span>كشف حساب العميل</span></h1>'+
   '<div class="s-meta"><div><strong>المشروع:</strong> '+esc(p.name)+'</div><div><strong>العميل:</strong> '+esc(p.client||'—')+'</div>'+
-  '<div><strong>تاريخ الكشف:</strong> <bdi class="num">'+fmtDate(today())+'</bdi></div><div><strong>نسبة الإشراف:</strong> <bdi class="num">'+fmtPct(p.feeBp)+'</bdi>%</div></div>'+
+  '<div><strong>تاريخ الكشف:</strong> <bdi class="num">'+fmtDate(today())+'</bdi></div><div><strong>نسبة الإشراف:</strong> <bdi class="num">'+fmtPct(p.feeBp)+'</bdi>%</div>'+
+  '<div><strong>قيمة المشروع:</strong> '+(t.value===null?'غير مسجلة':'<bdi class="num">'+fmt(t.value)+'</bdi> د.ك')+'</div></div>'+
   '<h2>دفعات العميل</h2><table><thead><tr><th class="c">م</th><th>التاريخ</th><th>البيان</th><th class="amt">المبلغ (د.ك)</th></tr></thead><tbody>'+rows(pays,false)+
   '<tr class="total"><td colspan="3">إجمالي المستلم من العميل</td><td class="amt">'+fmt(t.received)+'</td></tr></tbody></table>'+
   '<h2>مصاريف المشروع</h2><table class="exp-table"><thead><tr><th class="c">م</th><th>التاريخ</th><th>البند</th><th>النوع</th><th>البيان</th><th class="amt">المبلغ (د.ك)</th></tr></thead><tbody>'+rows(exps,true)+
@@ -372,6 +411,13 @@ function renderStatement(){
   '<tr><td>أتعاب الإشراف (<bdi class="num">'+fmtPct(p.feeBp)+'</bdi>% من إجمالي المصاريف)</td><td class="amt">'+fmt(t.fee)+'</td></tr>'+
   '<tr class="bal'+(neg?' neg':'')+'"><td>'+(neg?'رصيد العميل (سالب)':'رصيد العميل')+'</td><td class="amt">'+fmt(t.balance)+'</td></tr>'+
   '</tbody></table>'+
+  (t.value===null?'':
+   '<h2>قيمة المشروع والمتبقي</h2><table class="s-sum s-val"><tbody>'+
+   '<tr><td>قيمة المشروع</td><td class="amt">'+fmt(t.value)+'</td></tr>'+
+   '<tr><td>المصروف حتى الآن + الأتعاب<div class="pbar"><div class="pfill'+(t.remainValue<0?' over':'')+'" style="width:'+Math.max(0,Math.min(100,t.spentPct)).toFixed(1)+'%"></div></div></td><td class="amt">'+fmt(t.spent)+'<div class="psub">'+fmtPct1(t.spentPct)+'% من قيمة المشروع</div></td></tr>'+
+   '<tr'+(t.remainValue<0?' class="neg"':'')+'><td>'+remainValueLabel(t)+'</td><td class="amt">'+fmt(t.remainValue)+'</td></tr>'+
+   '<tr><td>'+clientOweLabel(t)+'</td><td class="amt">'+fmt(clientOweAmount(t))+'</td></tr>'+
+   '</tbody></table>')+
   (neg?'<div class="s-neg">المبلغ المطلوب من العميل: <bdi class="num">'+fmt(-t.balance)+'</bdi> د.ك</div>':'')+
   '<div class="s-foot">WhatsApp +965 9225 6516 &nbsp;•&nbsp; constrcktkw.com &nbsp;•&nbsp; khamis@constrcktkw.com</div>';
 }
@@ -385,12 +431,19 @@ function waText(){
  const p=project();const t=totals(p);
  const L=['كشف حساب العميل','المشروع: '+p.name];
  if(p.client)L.push('العميل: '+p.client);
- L.push('التاريخ: '+fmtDate(today()),
+ L.push('التاريخ: '+fmtDate(today()));
+ if(t.value!==null)L.push('قيمة المشروع: '+fmt(t.value)+' د.ك');
+ L.push(
   'إجمالي المستلم: '+fmt(t.received)+' د.ك',
   'إجمالي المصاريف: '+fmt(t.expenses)+' د.ك',
   'أتعاب الإشراف ('+fmtPct(p.feeBp)+'%): '+fmt(t.fee)+' د.ك',
   'رصيد العميل: '+fmt(t.balance)+' د.ك');
  if(t.balance<0)L.push('المبلغ المطلوب من العميل: '+fmt(-t.balance)+' د.ك');
+ if(t.value!==null){
+  L.push('المصروف حتى الآن + الأتعاب: '+fmt(t.spent)+' د.ك ('+fmtPct1(t.spentPct)+'% من قيمة المشروع)',
+   remainValueLabel(t)+': '+fmt(t.remainValue)+' د.ك',
+   clientOweLabel(t)+': '+fmt(clientOweAmount(t))+' د.ك');
+ }
  L.push('CONSTRCKT | constrcktkw.com');
  return L.join('\n');
 }
