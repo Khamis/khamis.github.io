@@ -224,3 +224,9 @@ table.bd tr.total td{border-bottom:0;border-top:1px solid var(--goldline);font-w
 .paper .psub{font-size:11.5px;color:#555;font-weight:600;text-align:left;direction:rtl}
 .paper .s-val tr.neg td{color:#a11;font-weight:800}
 .paper .pbar,.paper .pfill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* Internal expenses (owner only) */
+.cat.internal{color:#1d1d1f;background:var(--gold);border-color:var(--gold);font-weight:700;font-size:11px;padding:0 7px}
+.internal-card{border-style:dashed;border-color:var(--goldline)}
+.internal-card h2{color:var(--gold)}
+.internal-card .muted{margin-top:2px}

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="الإشراف">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -143,6 +143,12 @@
    <table class="bd" id="bd-item"></table>
   </section>
 
+  <section class="card internal-card" id="internal-box" hidden>
+   <h2>مصاريف داخلية (لا تظهر للعميل)</h2>
+   <p class="muted">لحسابك فقط. لا تدخل في إجمالي المصاريف ولا في أتعاب الإشراف، ولا تظهر في كشف حساب العميل.</p>
+   <table class="bd" id="bd-internal"></table>
+  </section>
+
   <section class="card">
    <div class="tabs" role="tablist">
     <button class="tab" role="tab" type="button" id="tab-pay" aria-selected="true">الدفعات (<bdi class="num" id="n-pay">0</bdi>)</button>
@@ -243,6 +249,6 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <noscript><p style="padding:20px;text-align:center">فعّل JavaScript لاستخدام هذه الصفحة.</p></noscript>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

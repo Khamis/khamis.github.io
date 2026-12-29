@@ -7,12 +7,16 @@ const TYPES=['عمالة','مواد','مصاريف'];
 const ITEMS=['تجهيز الموقع','الحفر والردم','عزل الأساسات','القواعد والشناجات','الأعمدة والجدران الخرسانية','الأسقف الخرسانية','المباني (الطابوق)','التمديدات الكهربائية','التمديدات الصحية','التكييف','المساح','عزل الأسطح','الأرضيات والسيراميك','الرخام والجرانيت','الواجهات','الجبس والأسقف المعلقة','الأصباغ','الأبواب','الألمنيوم والنوافذ','الحديد المشغول والدرابزين','المطابخ','الأدوات الصحية','الإنارة والمفاتيح','المصاعد','الأعمال الخارجية والحوش','التنظيف والتسليم'];
 const OTHER='أخرى';
 /* Office / personal items, listed at the end of the البند menu, just before «أخرى».
-   Later they can be treated as internal (left out of the fee and the client statement)
-   by setting EXCLUDE_INTERNAL_ITEMS to true and using isInternalItem() / billableExpenses(). */
+   They are internal: kept for the owner's own records only, left out of the fee,
+   all client totals, the client statement and the WhatsApp text. */
 const INTERNAL_ITEMS=['إيجار مكتب','مصاريف مكتب','مصاريف شخصية'];
-const EXCLUDE_INTERNAL_ITEMS=false;
-function isInternalItem(item){return INTERNAL_ITEMS.includes(item);}
+const EXCLUDE_INTERNAL_ITEMS=true;
+/* Compare loosely so older entries typed by hand (extra spaces, أ/إ/آ) are still recognised. */
+function normItem(s){return String(s==null?'':s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();}
+const INTERNAL_NORM=INTERNAL_ITEMS.map(normItem);
+function isInternalItem(item){return INTERNAL_NORM.includes(normItem(item));}
 function billableExpenses(p){return EXCLUDE_INTERNAL_ITEMS?p.expenses.filter(e=>!isInternalItem(e.item)):p.expenses;}
+function internalExpenses(p){return EXCLUDE_INTERNAL_ITEMS?p.expenses.filter(e=>isInternalItem(e.item)):[];}
 function isBuiltInItem(v){return ITEMS.includes(v)||INTERNAL_ITEMS.includes(v);}
 function allItems(){return ITEMS.concat((db.customItems||[]).filter(x=>!INTERNAL_ITEMS.includes(x)),INTERNAL_ITEMS,[OTHER]);}
 function cleanCustom(arr){
@@ -229,7 +233,7 @@ function renderProject(){
   const li=document.createElement('li');
   const b=document.createElement('button');b.type='button';b.className='eitem';
   const note=en.note?esc(en.note):(tab==='pay'?'دفعة':'');
-  b.innerHTML='<div class="l"><div class="d"><bdi class="num">'+fmtDate(en.date)+'</bdi>'+(tab==='exp'?' <span class="cat">'+esc(en.type)+'</span>':'')+'</div>'+(tab==='exp'?'<div class="it">'+esc(en.item)+'</div>':'')+(note?'<div class="n">'+note+'</div>':'')+'</div>'+
+  b.innerHTML='<div class="l"><div class="d"><bdi class="num">'+fmtDate(en.date)+'</bdi>'+(tab==='exp'?' <span class="cat">'+esc(en.type)+'</span>'+(isInternalItem(en.item)?' <span class="cat internal">داخلي</span>':''):'')+'</div>'+(tab==='exp'?'<div class="it">'+esc(en.item)+'</div>':'')+(note?'<div class="n">'+note+'</div>':'')+'</div>'+
    '<div class="a"><bdi class="num">'+fmt(en.amount)+'</bdi> <small>د.ك</small></div>';
   b.addEventListener('click',()=>openEntry(tab,en.id));
   li.appendChild(b);ul.appendChild(li);
@@ -267,15 +271,29 @@ function groupBy(list,key,order){
 function pct(v,total){if(!total)return '0';return (Math.round(v/total*1000)/10).toFixed(1).replace(/\.0$/,'');}
 function renderBreakdown(p){
  const box=$('breakdown');
- if(!p.expenses.length){box.hidden=true;return;}
+ const list=billableExpenses(p);
+ if(!list.length){box.hidden=true;}
+ else{
  box.hidden=false;
- const total=p.expenses.reduce((s,e)=>s+e.amount,0);
+ const total=list.reduce((s,e)=>s+e.amount,0);
  const fill=(id,groups)=>{
   $(id).innerHTML='<tbody>'+groups.map(g=>'<tr><td>'+esc(g[0])+'</td><td class="amt"><bdi class="num">'+fmt(g[1])+'</bdi> د.ك</td><td class="pct"><bdi class="num">'+pct(g[1],total)+'</bdi>%</td></tr>').join('')+
    '<tr class="total"><td>إجمالي المصاريف</td><td class="amt"><bdi class="num">'+fmt(total)+'</bdi> د.ك</td><td class="pct"><bdi class="num">100</bdi>%</td></tr></tbody>';
  };
- fill('bd-type',groupBy(p.expenses,'type',TYPES));
- fill('bd-item',groupBy(p.expenses,'item',allItems()));
+ fill('bd-type',groupBy(list,'type',TYPES));
+ fill('bd-item',groupBy(list,'item',allItems()));
+ }
+ renderInternal(p);
+}
+function renderInternal(p){
+ const box=$('internal-box');
+ const list=internalExpenses(p);
+ if(!list.length){box.hidden=true;return;}
+ box.hidden=false;
+ const total=list.reduce((s,e)=>s+e.amount,0);
+ const groups=groupBy(list.map(e=>({item:INTERNAL_ITEMS[INTERNAL_NORM.indexOf(normItem(e.item))]||e.item,amount:e.amount})),'item',INTERNAL_ITEMS);
+ $('bd-internal').innerHTML='<tbody>'+groups.map(g=>'<tr><td>'+esc(g[0])+'</td><td class="amt"><bdi class="num">'+fmt(g[1])+'</bdi> د.ك</td></tr>').join('')+
+  '<tr class="total"><td>إجمالي المصاريف الداخلية</td><td class="amt"><bdi class="num">'+fmt(total)+'</bdi> د.ك</td></tr></tbody>';
 }
 $('tab-pay').addEventListener('click',()=>{tab='pay';renderProject();});
 $('tab-exp').addEventListener('click',()=>{tab='exp';renderProject();});
@@ -399,7 +417,7 @@ function bdTable(groups,total,label){
 function renderStatement(){
  const p=project();if(!p)return;
  const t=totals(p), neg=t.balance<0;
- const pays=p.payments.slice().sort(byDate), exps=p.expenses.slice().sort(byDate);
+ const pays=p.payments.slice().sort(byDate), exps=billableExpenses(p).slice().sort(byDate);
  $('paper').innerHTML=
   '<div class="s-head"><div class="s-logo"><img src="/assets/img/brand/wordmark.png" alt="CONSTRCKT" width="600" height="119"></div>'+
   '<div class="s-co">كونستركت للإنشاءات العامة<br>للمباني السكنية<br>تصميم • تنفيذ • إشراف</div></div>'+
