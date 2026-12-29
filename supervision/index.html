@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>متابعة الإشراف | CONSTRCKT</title>
+<meta name="theme-color" content="#28282A">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="lock" class="wrap">
+ <header class="brand">
+  <img class="logo" src="/assets/img/brand/wordmark.png" alt="CONSTRCKT" width="600" height="119">
+  <div class="company">كونستركت للإنشاءات العامة للمباني السكنية</div>
+ </header>
+ <section class="lock card" aria-labelledby="lock-title">
+  <h1 id="lock-title">صفحة خاصة</h1>
+
+  <form id="setup-form" hidden autocomplete="off">
+   <p class="muted">اختر رمز دخول من 4 إلى 6 أرقام. سيُطلب منك في كل مرة تفتح فيها الصفحة.</p>
+   <label class="sr" for="pin-new">الرمز الجديد</label>
+   <input class="t pin" id="pin-new" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="الرمز الجديد" autocomplete="new-password">
+   <label class="sr" for="pin-confirm">تأكيد الرمز</label>
+   <input class="t pin" id="pin-confirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="تأكيد الرمز" autocomplete="new-password">
+   <p class="err" id="setup-err" role="alert" hidden></p>
+   <button class="btn primary block" type="submit">حفظ الرمز</button>
+  </form>
+
+  <form id="unlock-form" hidden autocomplete="off">
+   <p class="muted">أدخل رمز الدخول</p>
+   <label class="sr" for="pin-enter">رمز الدخول</label>
+   <input class="t pin" id="pin-enter" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="current-password">
+   <p class="err" id="unlock-err" role="alert" hidden></p>
+   <button class="btn primary block" type="submit">دخول</button>
+   <button class="linkbtn" type="button" id="forgot-btn">نسيت الرمز؟</button>
+  </form>
+
+  <div id="forgot-box" hidden>
+   <div class="warnbox">
+    <strong>تنبيه:</strong> إعادة تعيين الرمز تمسح كل البيانات المحفوظة على هذا الجهاز: كل المشاريع والدفعات والمصاريف.
+    إذا كان عندك ملف نسخة احتياطية محفوظ من قبل، يمكنك استعادته بعد ذلك. إذا لم يكن عندك نسخة احتياطية، ستضيع البيانات نهائيًا.
+   </div>
+   <label class="f" for="wipe-word">للتأكيد اكتب كلمة: مسح</label>
+   <input class="t" id="wipe-word" type="text" autocomplete="off">
+   <p class="err" id="wipe-err" role="alert" hidden></p>
+   <div class="row" style="margin-top:12px">
+    <button class="btn ghost" type="button" id="wipe-cancel">إلغاء</button>
+    <button class="btn danger" type="button" id="wipe-do">مسح البيانات</button>
+   </div>
+  </div>
+ </section>
+</div>
+
+<div id="app" class="wrap" hidden>
+
+ <header class="brand">
+  <img class="logo" src="/assets/img/brand/wordmark.png" alt="CONSTRCKT" width="600" height="119">
+  <div class="company">كونستركت للإنشاءات العامة للمباني السكنية</div>
+  <div class="tagline">مكان واحد لمشروعك بالكامل • تصميم • تنفيذ • إشراف</div>
+ </header>
+
+ <main id="view-list">
+  <section class="card">
+   <div class="between">
+    <h1>متابعة الإشراف</h1>
+    <button class="btn small ghost" type="button" id="lock-now">قفل</button>
+   </div>
+   <p class="muted">كل مشروع له حسابه الخاص، ولا تختلط أموال المشاريع. البيانات محفوظة على هذا الجهاز فقط.</p>
+   <button class="btn primary block" type="button" id="add-project" style="margin-top:12px">+ مشروع جديد</button>
+   <ul class="plist" id="plist"></ul>
+   <p class="empty" id="plist-empty">لا توجد مشاريع بعد. اضغط «مشروع جديد» للبدء.</p>
+  </section>
+
+  <section class="card">
+   <h2>النسخة الاحتياطية</h2>
+   <p class="muted">احفظ نسخة من بياناتك في ملف، حتى لا تضيع إذا مُسحت بيانات المتصفح أو غيّرت الجهاز.</p>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" type="button" id="export-btn">تصدير نسخة</button>
+    <button class="btn" type="button" id="import-btn">استيراد نسخة</button>
+   </div>
+   <input type="file" id="import-file" accept="application/json,.json" hidden>
+   <p class="err" id="backup-msg" role="status" hidden></p>
+  </section>
+ </main>
+
+ <main id="view-project" hidden>
+  <div class="topbar">
+   <button class="btn small ghost" type="button" id="back-list">→ كل المشاريع</button>
+   <div class="row" style="flex:0 0 auto">
+    <button class="btn small" type="button" id="edit-project">تعديل</button>
+    <button class="btn small danger" type="button" id="delete-project">حذف</button>
+   </div>
+  </div>
+  <div class="ptitle">
+   <h1 id="p-name"></h1>
+   <div class="chips"><span class="chip" id="p-client"></span><span class="chip" id="p-fee"></span></div>
+  </div>
+
+  <section class="card" aria-label="الملخص">
+   <div class="sum">
+    <div class="cell"><div class="k">إجمالي المستلم من العميل</div><div class="v"><bdi class="num" id="s-received">0</bdi><small>د.ك</small></div></div>
+    <div class="cell"><div class="k">إجمالي المصاريف</div><div class="v"><bdi class="num" id="s-expenses">0</bdi><small>د.ك</small></div></div>
+    <div class="cell" style="grid-column:1 / -1"><div class="k" id="s-fee-label">أتعاب الإشراف</div><div class="v"><bdi class="num" id="s-fee">0</bdi><small>د.ك</small></div></div>
+   </div>
+   <div class="balance" id="balance-box">
+    <div class="k" id="balance-label">رصيد العميل</div>
+    <div class="v"><bdi class="num" id="s-balance">0</bdi><small>د.ك</small></div>
+   </div>
+   <p class="negwarn" id="neg-warn" hidden>تنبيه: المصاريف والأتعاب أكبر من المبالغ المستلمة. على العميل دفع الفرق.</p>
+   <div class="row" style="margin-top:12px">
+    <button class="btn primary" type="button" id="add-payment">+ دفعة من العميل</button>
+    <button class="btn" type="button" id="add-expense">+ مصروف</button>
+   </div>
+   <button class="btn block" type="button" id="open-statement" style="margin-top:8px">كشف حساب العميل</button>
+  </section>
+
+  <section class="card" id="breakdown" hidden>
+   <h2>المصاريف حسب النوع</h2>
+   <table class="bd" id="bd-type"></table>
+   <h2 style="margin-top:14px">المصاريف حسب البند</h2>
+   <table class="bd" id="bd-item"></table>
+  </section>
+
+  <section class="card">
+   <div class="tabs" role="tablist">
+    <button class="tab" role="tab" type="button" id="tab-pay" aria-selected="true">الدفعات (<bdi class="num" id="n-pay">0</bdi>)</button>
+    <button class="tab" role="tab" type="button" id="tab-exp" aria-selected="false">المصاريف (<bdi class="num" id="n-exp">0</bdi>)</button>
+   </div>
+   <ul class="elist" id="elist"></ul>
+   <p class="empty" id="elist-empty"></p>
+   <p class="muted" style="margin-top:8px">اضغط على أي سطر لتعديله أو حذفه.</p>
+  </section>
+ </main>
+
+ <main id="statement" hidden>
+  <div class="topbar">
+   <button class="btn small ghost" type="button" id="back-project">→ رجوع للمشروع</button>
+  </div>
+  <div class="stmt-bar">
+   <button class="btn primary" type="button" id="print-btn">طباعة / حفظ PDF</button>
+   <button class="btn" type="button" id="wa-btn">مشاركة عبر واتساب</button>
+  </div>
+  <article class="paper" id="paper" aria-label="كشف حساب العميل"></article>
+ </main>
+
+ <footer>
+  <nav class="footer-links" aria-label="التواصل">
+   <a href="https://wa.me/96592256516" dir="ltr">WhatsApp +965 9225 6516</a>
+   <a href="https://constrcktkw.com/" dir="ltr">constrcktkw.com</a>
+   <a href="mailto:khamis@constrcktkw.com" dir="ltr">khamis@constrcktkw.com</a>
+  </nav>
+  <p class="foot-note">البيانات محفوظة على هذا الجهاز فقط، ولا تُرسل إلى أي مكان.</p>
+ </footer>
+</div>
+
+<dialog id="dlg-project">
+ <form class="sheet" id="form-project" method="dialog" novalidate>
+  <h2 id="dlg-project-title">مشروع جديد</h2>
+  <label class="f" for="f-pname">اسم المشروع</label>
+  <input class="t" id="f-pname" type="text" maxlength="80" autocomplete="off">
+  <label class="f" for="f-client">اسم العميل</label>
+  <input class="t" id="f-client" type="text" maxlength="80" autocomplete="off">
+  <label class="f" for="f-fee">نسبة الإشراف %</label>
+  <input class="t amount" id="f-fee" type="text" inputmode="decimal" autocomplete="off" value="15">
+  <p class="muted">تُحسب النسبة على كل مصاريف المشروع.</p>
+  <p class="err" id="project-err" role="alert" hidden></p>
+  <div class="actions">
+   <button class="btn ghost" type="button" data-close>إلغاء</button>
+   <button class="btn primary" type="submit">حفظ</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="dlg-entry">
+ <form class="sheet" id="form-entry" method="dialog" novalidate>
+  <h2 id="dlg-entry-title">دفعة من العميل</h2>
+  <label class="f" for="f-date">التاريخ</label>
+  <input class="t" id="f-date" type="date">
+  <label class="f" for="f-amount">المبلغ (د.ك)</label>
+  <input class="t amount" id="f-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+  <div id="cat-wrap" hidden>
+   <div class="f" id="type-label">النوع</div>
+   <div class="cats types" role="radiogroup" aria-labelledby="type-label">
+    <label class="catopt"><input type="radio" name="etype" value="عمالة"><span>عمالة</span></label>
+    <label class="catopt"><input type="radio" name="etype" value="مواد" checked><span>مواد</span></label>
+    <label class="catopt"><input type="radio" name="etype" value="مصاريف"><span>مصاريف</span></label>
+   </div>
+   <label class="f" for="f-item">البند</label>
+   <select class="t" id="f-item"></select>
+   <button class="linkbtn additem-btn" type="button" id="add-item-btn">+ إضافة بند جديد</button>
+   <div id="new-item-box" class="row" hidden style="margin-top:8px">
+    <input class="t" id="new-item" type="text" maxlength="40" placeholder="اسم البند الجديد" autocomplete="off" style="flex:2 1 0">
+    <button class="btn small primary" type="button" id="new-item-save">إضافة</button>
+   </div>
+   <p class="err" id="item-err" role="alert" hidden></p>
+  </div>
+  <label class="f" for="f-note">ملاحظة (اختياري)</label>
+  <input class="t" id="f-note" type="text" maxlength="120" autocomplete="off">
+  <p class="err" id="entry-err" role="alert" hidden></p>
+  <div class="actions">
+   <button class="btn ghost" type="button" data-close>إلغاء</button>
+   <button class="btn primary" type="submit">حفظ</button>
+  </div>
+  <button class="btn danger block" type="button" id="entry-delete" style="margin-top:10px" hidden>حذف</button>
+ </form>
+</dialog>
+
+<dialog id="dlg-confirm">
+ <div class="sheet">
+  <h2 id="confirm-title">تأكيد</h2>
+  <p id="confirm-text" class="muted" style="font-size:15px"></p>
+  <div class="actions">
+   <button class="btn ghost" type="button" id="confirm-no">إلغاء</button>
+   <button class="btn danger" type="button" id="confirm-yes">حذف</button>
+  </div>
+ </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<noscript><p style="padding:20px;text-align:center">فعّل JavaScript لاستخدام هذه الصفحة.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
