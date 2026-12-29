@@ -6,10 +6,18 @@ const PIN_KEY='constrckt_supervision_pin';
 const TYPES=['عمالة','مواد','مصاريف'];
 const ITEMS=['تجهيز الموقع','الحفر والردم','عزل الأساسات','القواعد والشناجات','الأعمدة والجدران الخرسانية','الأسقف الخرسانية','المباني (الطابوق)','التمديدات الكهربائية','التمديدات الصحية','التكييف','المساح','عزل الأسطح','الأرضيات والسيراميك','الرخام والجرانيت','الواجهات','الجبس والأسقف المعلقة','الأصباغ','الأبواب','الألمنيوم والنوافذ','الحديد المشغول والدرابزين','المطابخ','الأدوات الصحية','الإنارة والمفاتيح','المصاعد','الأعمال الخارجية والحوش','التنظيف والتسليم'];
 const OTHER='أخرى';
-function allItems(){return ITEMS.concat(db.customItems||[],[OTHER]);}
+/* Office / personal items, listed at the end of the البند menu, just before «أخرى».
+   Later they can be treated as internal (left out of the fee and the client statement)
+   by setting EXCLUDE_INTERNAL_ITEMS to true and using isInternalItem() / billableExpenses(). */
+const INTERNAL_ITEMS=['إيجار مكتب','مصاريف مكتب','مصاريف شخصية'];
+const EXCLUDE_INTERNAL_ITEMS=false;
+function isInternalItem(item){return INTERNAL_ITEMS.includes(item);}
+function billableExpenses(p){return EXCLUDE_INTERNAL_ITEMS?p.expenses.filter(e=>!isInternalItem(e.item)):p.expenses;}
+function isBuiltInItem(v){return ITEMS.includes(v)||INTERNAL_ITEMS.includes(v);}
+function allItems(){return ITEMS.concat((db.customItems||[]).filter(x=>!INTERNAL_ITEMS.includes(x)),INTERNAL_ITEMS,[OTHER]);}
 function cleanCustom(arr){
  const out=[];
- (Array.isArray(arr)?arr:[]).forEach(x=>{if(typeof x!=='string')return;const v=x.trim().slice(0,40);if(v&&v!==OTHER&&!ITEMS.includes(v)&&!out.includes(v))out.push(v);});
+ (Array.isArray(arr)?arr:[]).forEach(x=>{if(typeof x!=='string')return;const v=x.trim().slice(0,40);if(v&&v!==OTHER&&!isBuiltInItem(v)&&!out.includes(v))out.push(v);});
  return out;
 }
 
@@ -89,7 +97,7 @@ function save(){
 /* ---------- calculations ---------- */
 function totals(p){
  const received=p.payments.reduce((s,e)=>s+e.amount,0);
- const expenses=p.expenses.reduce((s,e)=>s+e.amount,0);
+ const expenses=billableExpenses(p).reduce((s,e)=>s+e.amount,0);
  const fee=Math.round(expenses*p.feeBp/10000);
  const balance=received-expenses-fee;
  const spent=expenses+fee;
@@ -474,7 +482,7 @@ $('import-file').addEventListener('change',async()=>{
  const projects=o.projects.map(cleanProject).filter(Boolean);
  askConfirm('استيراد نسخة احتياطية','سيتم استبدال كل البيانات الحالية على هذا الجهاز ببيانات الملف ('+projects.length+' مشروع). صدّر نسخة من البيانات الحالية أولًا إذا كنت تحتاجها.','استيراد',()=>{
   const custom=cleanCustom(o.customItems);
-  projects.forEach(pr=>pr.expenses.forEach(e=>{if(e.item!==OTHER&&!ITEMS.includes(e.item)&&!custom.includes(e.item))custom.push(e.item);}));
+  projects.forEach(pr=>pr.expenses.forEach(e=>{if(e.item!==OTHER&&!isBuiltInItem(e.item)&&!custom.includes(e.item))custom.push(e.item);}));
   db={version:1,projects,customItems:custom};save();showList();toast('تم استيراد النسخة الاحتياطية');
  });
 });
