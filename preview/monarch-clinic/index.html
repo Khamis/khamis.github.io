@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F8F5F0">
+<title>مونارك كلينك | Monarch Clinic</title>
+<style>
+:root{
+--bg:#F8F5F0;--ink:#3A3330;--muted:#857A72;--card:#FFFDFB;--line:#EAE2D8;--line-strong:#D8CBBD;
+--primary:#8E6A62;--on-primary:#FFFFFF;--accent:#B98A7A;--accent-text:#8E6A62;
+--bar-bg:#EFE6DC;--bar-ink:#5E4A43;
+--hero-bg:linear-gradient(165deg,#F3ECE4 0%,#EADFD4 55%,#E3D3C8 100%);--hero-ink:#3A3330;--hero-line:rgba(90,70,62,.3);
+--chip-bg:#FFFFFF;--chip-ink:#6F7F66;
+--icon-bg:#EEF1EA;--icon-ink:#6F7F66;--msg-bg:#F6F1EB;--shadow:0 14px 34px rgba(120,90,80,.08);
+--sticky-bg:rgba(248,245,240,.92);
+}
+
+@font-face{font-family:'Cairo';src:url('../../supervision/fonts/cairo-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('../../supervision/fonts/cairo-600.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Cairo';src:url('../../supervision/fonts/cairo-700.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Cairo';src:url('../../supervision/fonts/cairo-800.ttf') format('truetype');font-weight:800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:86px}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 18px}
+.preview-bar{background:var(--bar-bg);color:var(--bar-ink);font-size:12px;text-align:center;padding:7px 12px;line-height:1.5;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:12px;line-height:1}
+.brand .bn{font-weight:800;font-size:16px;line-height:1.25}
+.brand .bs{font-size:11.5px;color:var(--muted)}
+.lang{flex:0 0 auto;border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.hero{position:relative;border-radius:26px;padding:30px 22px 26px;background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;margin-top:4px}
+.hero .eyebrow{display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);margin-bottom:14px}
+.hero h1{font-size:30px;line-height:1.3;font-weight:800;margin-bottom:4px}
+.hero .en-name{font-size:14px;opacity:.8;margin-bottom:12px;letter-spacing:.4px}
+.hero p.lead{font-size:15px;opacity:.92;margin-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#25D366;color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--hero-line);color:var(--hero-ink);margin-top:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-meta span{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--hero-line)}
+section{padding:30px 0 4px;scroll-margin-top:10px}
+.sec-kicker{font-size:12px;font-weight:800;color:var(--accent-text);margin-bottom:4px}
+h2{font-size:22px;font-weight:800;line-height:1.35;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:transform .15s}
+.svc:active{transform:scale(.98)}
+.svc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg);color:var(--icon-ink);margin-bottom:10px}
+.svc .ic svg{width:20px;height:20px}
+.svc b{font-size:14.5px;font-weight:700;line-height:1.4;display:block}
+.svc small{font-size:11.5px;color:var(--accent-text);font-weight:700}
+.book{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 16px;box-shadow:var(--shadow)}
+.lbl{display:block;font-size:13px;font-weight:700;margin:14px 0 8px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg .chip{border-radius:12px;text-align:center}
+input[type=text]{width:100%;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.preview-msg{margin:16px 0 12px;background:var(--msg-bg);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink);white-space:pre-line;border:1px dashed var(--line-strong)}
+.preview-msg b{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.info{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.row .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg);color:var(--icon-ink)}
+.row .ic svg{width:19px;height:19px}
+.row .t{font-size:12px;color:var(--muted);line-height:1.3}
+.row .v{font-size:14.5px;font-weight:700;line-height:1.45}
+.hours{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hours td{padding:8px 14px;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:end;font-weight:700}
+.ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+footer{margin-top:34px;padding:22px 0 30px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+footer b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.sticky{position:fixed;inset-inline:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--sticky-bg);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20}
+.sticky .inner{max-width:520px;margin:0 auto}
+[dir=ltr] .hero .en-name{display:none}
+
+
+.hero{border:1px solid #E3D6C9}
+.hero:before{content:"";position:absolute;inset-inline-start:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(185,138,122,.28),rgba(185,138,122,0) 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(140,160,128,.30),rgba(140,160,128,0) 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-weight:700}
+.brand .mark{background:#F3ECE4;color:#8E6A62;border:1px solid #C9A99C;font-size:18px}
+.svc{border-radius:22px}
+
+</style>
+</head>
+<body>
+<div class="preview-bar" data-ar="معاينة مبدئية مجانية — يمكن تخصيص كل التفاصيل وربطها بدومينكم الخاص" data-en="Free preview demo — every detail can be customized on your own domain">معاينة مبدئية مجانية — يمكن تخصيص كل التفاصيل وربطها بدومينكم الخاص</div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark">M</span>
+      <span><span class="bn" data-ar="مونارك كلينك" data-en="Monarch Clinic">مونارك كلينك</span><br><span class="bs" data-ar="جلدية وليزر · السالمية" data-en="Dermatology & Laser · Salmiya">جلدية وليزر · السالمية</span></span>
+    </div>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow" data-ar="السالمية · شارع بغداد" data-en="Salmiya · Baghdad Street">السالمية · شارع بغداد</span>
+    <h1 data-ar="مونارك كلينك" data-en="Monarch Clinic">مونارك كلينك</h1>
+    <div class="en-name">Monarch Clinic</div>
+    <p class="lead" data-ar="عيادة جلدية وليزر في السالمية. احجز موعدك بسهولة عبر واتساب في الوقت الذي يناسبك." data-en="A dermatology and laser clinic in Salmiya. Book your appointment easily on WhatsApp at a time that suits you.">عيادة جلدية وليزر في السالمية. احجز موعدك بسهولة عبر واتساب في الوقت الذي يناسبك.</p>
+    <a class="btn btn-wa" href="https://wa.me/96590004258" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg><span data-ar="احجز عبر واتساب" data-en="Book on WhatsApp">احجز عبر واتساب</span></a>
+    <a class="btn btn-ghost" href="#book" data-ar="جهّز طلب الحجز" data-en="Prepare your booking">جهّز طلب الحجز</a>
+    <div class="hero-meta">
+      <span data-ar="السالمية، شارع بغداد" data-en="Salmiya, Baghdad Street">السالمية، شارع بغداد</span>
+      <span class="ltr-num">WhatsApp +965 90004258</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="sec-kicker" data-ar="خدماتنا" data-en="Our services">خدماتنا</div>
+    <h2 data-ar="الجلدية والعناية بالبشرة" data-en="Dermatology & skin care">الجلدية والعناية بالبشرة</h2>
+    <div class="grid">
+      <button class="svc" type="button" data-svc="0">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span><b data-ar="الأمراض الجلدية" data-en="Dermatology">الأمراض الجلدية</b><small data-ar="اختر للحجز" data-en="Tap to book">اختر للحجز</small></span>
+      </button>
+      <button class="svc" type="button" data-svc="1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+        <span><b data-ar="الليزر" data-en="Laser">الليزر</b><small data-ar="اختر للحجز" data-en="Tap to book">اختر للحجز</small></span>
+      </button>
+      <button class="svc" type="button" data-svc="2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15 0 9-5 15-13 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg></span>
+        <span><b data-ar="تنظيف البشرة (فيشل)" data-en="Facial cleansing">تنظيف البشرة (فيشل)</b><small data-ar="اختر للحجز" data-en="Tap to book">اختر للحجز</small></span>
+      </button>
+      <button class="svc" type="button" data-svc="3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+        <span><b data-ar="سكين بوستر" data-en="Skin booster">سكين بوستر</b><small data-ar="اختر للحجز" data-en="Tap to book">اختر للحجز</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="sec-kicker" data-ar="حجز سريع" data-en="Quick booking">حجز سريع</div>
+    <h2 data-ar="احجز موعدك في خطوات بسيطة" data-en="Book your appointment in simple steps">احجز موعدك في خطوات بسيطة</h2>
+    <div class="book">
+      <span class="lbl" data-ar="اختر الخدمة" data-en="Choose a service">اختر الخدمة</span>
+      <div class="chips" id="svcChips"><button class="chip" type="button" data-chip="0" aria-pressed="true" data-ar="الأمراض الجلدية" data-en="Dermatology">الأمراض الجلدية</button><button class="chip" type="button" data-chip="1" aria-pressed="false" data-ar="الليزر" data-en="Laser">الليزر</button><button class="chip" type="button" data-chip="2" aria-pressed="false" data-ar="تنظيف البشرة (فيشل)" data-en="Facial cleansing">تنظيف البشرة (فيشل)</button><button class="chip" type="button" data-chip="3" aria-pressed="false" data-ar="سكين بوستر" data-en="Skin booster">سكين بوستر</button></div>
+      <span class="lbl" data-ar="الوقت المفضل" data-en="Preferred time">الوقت المفضل</span>
+      <div class="seg" id="timeSeg">
+        <button class="chip" type="button" data-time="morning" aria-pressed="true" data-ar="صباحاً" data-en="Morning">صباحاً</button>
+        <button class="chip" type="button" data-time="evening" aria-pressed="false" data-ar="مساءً" data-en="Evening">مساءً</button>
+      </div>
+      <label class="lbl" for="visitorName" data-ar="الاسم (اختياري)" data-en="Name (optional)">الاسم (اختياري)</label>
+      <input type="text" id="visitorName" autocomplete="name" maxlength="60" placeholder="اكتب اسمك" data-ar-ph="اكتب اسمك" data-en-ph="Your name">
+      <div class="preview-msg"><b data-ar="نص الرسالة التي ستصل إلى واتساب" data-en="Message that will open in WhatsApp">نص الرسالة التي ستصل إلى واتساب</b><span id="msgPreview"></span></div>
+      <button class="btn btn-wa" id="sendBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg><span data-ar="أرسل طلب الحجز على واتساب" data-en="Send booking request on WhatsApp">أرسل طلب الحجز على واتساب</span></button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-kicker" data-ar="الموقع والتواصل" data-en="Location &amp; contact">الموقع والتواصل</div>
+    <h2 data-ar="زورونا أو راسلونا" data-en="Visit us or message us">زورونا أو راسلونا</h2>
+    <div class="info">
+      <div class="row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><span class="t" data-ar="العنوان" data-en="Address">العنوان</span><br><span class="v" data-ar="السالمية، شارع بغداد، قطعة 11، مبنى 398، الدور الثاني" data-en="Salmiya, Baghdad Street, Block 11, Building 398, 2nd floor">السالمية، شارع بغداد، قطعة 11، مبنى 398، الدور الثاني</span></span>
+      </div>
+      <a class="row" href="https://wa.me/96590004258" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></span><span><span class="t" data-ar="واتساب" data-en="WhatsApp">واتساب</span><br><span class="v ltr-num">+965 90004258</span></span>
+      </a>
+      <a class="row" href="tel:+96522287778">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span class="t" data-ar="الهاتف الأرضي" data-en="Landline">الهاتف الأرضي</span><br><span class="v ltr-num">+965 22287778</span></span>
+      </a>
+      <a class="row" href="https://www.instagram.com/monarchclinic.kw/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><span class="t" data-ar="إنستغرام" data-en="Instagram">إنستغرام</span><br><span class="v ltr-num">@monarchclinic.kw</span></span>
+      </a>
+    </div>
+    <table class="hours" aria-label="ساعات العمل"><tr><td data-ar="السبت – الأربعاء" data-en="Saturday – Wednesday">السبت – الأربعاء</td><td><span class="ltr-num" data-ar="من 9:00 صباحاً إلى 10:00 مساءً" data-en="9:00 AM – 10:00 PM">من 9:00 صباحاً إلى 10:00 مساءً</span></td></tr><tr><td data-ar="الخميس" data-en="Thursday">الخميس</td><td><span class="ltr-num" data-ar="من 9:00 صباحاً إلى 9:00 مساءً" data-en="9:00 AM – 9:00 PM">من 9:00 صباحاً إلى 9:00 مساءً</span></td></tr><tr><td data-ar="الجمعة" data-en="Friday">الجمعة</td><td><span class="ltr-num" data-ar="مغلق" data-en="Closed">مغلق</span></td></tr></table>
+  </section>
+
+  <footer>
+    <b data-ar="مونارك كلينك" data-en="Monarch Clinic">مونارك كلينك</b>
+    <span data-ar="السالمية، شارع بغداد" data-en="Salmiya, Baghdad Street">السالمية، شارع بغداد</span>
+  </footer>
+</div>
+
+<div class="sticky"><div class="inner"><a class="btn btn-wa" href="https://wa.me/96590004258" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg><span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span></a></div></div>
+
+<script>
+(function(){
+  var D = {"phone": "90004258", "nameAr": "مونارك كلينك", "nameEn": "Monarch Clinic", "kind": "clinic", "services": [{"ar": "الأمراض الجلدية", "en": "Dermatology"}, {"ar": "الليزر", "en": "Laser"}, {"ar": "تنظيف البشرة (فيشل)", "en": "Facial cleansing"}, {"ar": "سكين بوستر", "en": "Skin booster"}]};
+  var lang = 'ar';
+  var svc = 0, time = 'morning';
+  var T = { ar: { morning: 'صباحاً', evening: 'مساءً' }, en: { morning: 'morning', evening: 'evening' } };
+  function buildMsg(){
+    var name = (document.getElementById('visitorName').value || '').trim();
+    var s = D.services[svc][lang];
+    if (lang === 'ar') {
+      if (D.kind === 'restaurant') return 'مرحباً ' + D.nameAr + '، أرغب في طلب: ' + s + '، الوقت المفضل: ' + T.ar[time] + '.' + (name ? '\nالاسم: ' + name : '');
+      return 'مرحباً ' + D.nameAr + '، أرغب في حجز موعد: ' + s + '، الوقت المفضل: ' + T.ar[time] + '.' + (name ? '\nالاسم: ' + name : '');
+    }
+    if (D.kind === 'restaurant') return 'Hello ' + D.nameEn + ', I would like to order: ' + s + '. Preferred time: ' + T.en[time] + '.' + (name ? '\nName: ' + name : '');
+    return 'Hello ' + D.nameEn + ', I would like to book an appointment for: ' + s + '. Preferred time: ' + T.en[time] + '.' + (name ? '\nName: ' + name : '');
+  }
+  function refresh(){ document.getElementById('msgPreview').textContent = buildMsg(); }
+  function setLang(l){
+    lang = l;
+    var html = document.documentElement;
+    html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el){ el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function(el){ el.placeholder = el.getAttribute('data-' + l + '-ph'); });
+    document.getElementById('langBtn').textContent = l === 'ar' ? 'English' : 'العربية';
+    refresh();
+  }
+  function selectSvc(i){
+    svc = i;
+    document.querySelectorAll('#svcChips .chip').forEach(function(c){ c.setAttribute('aria-pressed', String(+c.dataset.chip === i)); });
+  }
+  document.getElementById('langBtn').addEventListener('click', function(){ setLang(lang === 'ar' ? 'en' : 'ar'); });
+  document.querySelectorAll('#svcChips .chip').forEach(function(c){ c.addEventListener('click', function(){ selectSvc(+c.dataset.chip); refresh(); }); });
+  document.querySelectorAll('.svc').forEach(function(c){ c.addEventListener('click', function(){ selectSvc(+c.dataset.svc); refresh(); document.getElementById('book').scrollIntoView({behavior:'smooth', block:'start'}); }); });
+  document.querySelectorAll('#timeSeg .chip').forEach(function(c){ c.addEventListener('click', function(){
+    time = c.dataset.time;
+    document.querySelectorAll('#timeSeg .chip').forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+    refresh();
+  }); });
+  document.getElementById('visitorName').addEventListener('input', refresh);
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    window.open('https://wa.me/965' + D.phone + '?text=' + encodeURIComponent(buildMsg()), '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

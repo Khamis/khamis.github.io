@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /supervision/
+Disallow: /preview/
 
 Sitemap: https://www.constrcktkw.com/sitemap.xml
